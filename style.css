@@ -457,21 +457,6 @@ section {
   box-shadow: var(--shadow-sm);
 }
 
-.software-callout {
-  margin-top: 14px;
-  padding: 11px 15px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius-sm);
-  font-size: 0.89rem;
-  color: var(--text-secondary);
-}
-
-.software-callout strong {
-  color: var(--text);
-}
-
 /* Collapsible Sections Toolbar & Accordion Cards */
 .sections-stack {
   display: flex;
