@@ -1,527 +1,981 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <!-- 引入 MathJax v3 -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yang Li (李洋) — Nanyang Technological University</title>
+  <meta name="description" content="Academic homepage of Yang Li, Research Fellow at School of Physical and Mathematical Sciences, Nanyang Technological University. Algebraic Coding Theory and Quantum Information Theory." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
   <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
     window.MathJax = {
-      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      },
+      svg: { fontCache: 'global' }
     };
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-</html>
-
-<html>
-
-<head>
-    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-    <link rel="stylesheet" type="text/css" href="style.css" />
-    <title>Yang Li</title>
-</head>
-
-
-  
 <body>
-<table summary="Table for page layout." id="tlayout">
-<tr valign="top">
-<h1 style="padding-left: 0.5em">Yang Li</h1><hr>
-<td id="layout-menu">
-    <div class="menu-item"><a href="#home">Home</a></div>
-    <div class="menu-item"><a href="#int">Research Interests</a></div>
-     <div class="menu-item"><a href="#awards">Awards</a></div>
-    <div class="menu-item"><a href="#preprints">Preprints</a></div>
-    <div class="menu-item"><a href="#publication">Publications</a></div>
-    <div class="menu-item"><a href="#speakers">Speakers</a></div>
-    <div class="menu-item"><a href="#ser">Services</a></div>
+  <!-- Mobile Sticky Top Bar -->
+  <header class="mobile-topbar">
+    <span class="mobile-brand">Yang Li</span>
+    <nav class="mobile-nav" aria-label="Quick navigation">
+      <a href="#home">About</a>
+      <a href="#preprints" data-open-target="preprints">Preprints</a>
+      <a href="#publication" data-open-target="publication">Publications</a>
+      <a href="#teaching-awards" data-open-target="teaching-awards">Awards</a>
+      <a href="#speakers" data-open-target="speakers">Talks</a>
+      <a href="#ser" data-open-target="ser">Services</a>
+    </nav>
+    <button class="mobile-theme-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle theme">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </header>
 
+  <div class="page-shell">
+    <!-- Left Sticky Sidebar -->
+    <aside class="sidebar">
+      <div class="profile-card">
+        <div class="avatar-wrap">
+          <img src="ly.jpg" alt="Portrait of Yang Li" />
+        </div>
+        <h1 class="profile-name">Yang Li <span class="cn-name">李洋</span></h1>
+        <p class="profile-role">Research Fellow (Postdoc)</p>
+        <p class="profile-affil">
+          <a href="https://www.ntu.edu.sg/spms" target="_blank" rel="noopener">School of Physical and Mathematical Sciences (SPMS)</a><br />
+          <a href="https://www.ntu.edu.sg" target="_blank" rel="noopener">Nanyang Technological University</a>
+        </p>
+        <p class="profile-email">
+          li-y [at] ntu.edu.sg<br />
+          yanglimath [at] 163.com
+        </p>
+        <div class="social-links">
+          <a class="social-btn" href="https://scholar.google.com/citations?user=GCp_zAcAAAAJ&hl=en" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V16c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.82L12 16l-7-3.82z"/></svg>
+            Scholar
+          </a>
+          <a class="social-btn" href="https://dblp.org/pid/37/4190-194.html" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            DBLP
+          </a>
+          <a class="social-btn" href="https://github.com/yanglimath" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
 
-</td>
-<td id="layout-content">
-    <table class="imgtable"><tr valign="top">
-        <td><img src="ly.jpg" alt="111" style="width:auto; height:12em;margin-top: 0.175em;" /></td>
-        <td align="left">
-            <p><span style="font-size: 125%"><b>Yang Li (李洋)</b></span></p>
-            <p
-                style="line-height: 1.5em;"> Research Fellow (Postdoc)
-            </p>
-            <p style="line-height: 1.5em;">
-                <a href="https://www.ntu.edu.sg/spms">School of Physical and Mathematical Sciences (SPMS)</a><br>
-               <!--  <a href="https://www.sydney.edu.au/engineering/">Faculty of Engineering</a><br>-->
-                <a href="https://www.ntu.edu.sg">Nanyang Technological University</a><br>
-            </p>
+      <nav class="side-nav" aria-label="Section navigation">
+        <a href="#home" class="active"><span>About</span></a>
+        <a href="#int"><span>Research Interests</span></a>
+        <a href="#preprints" data-open-target="preprints"><span>Preprints</span><span class="nav-count">15</span></a>
+        <a href="#publication" data-open-target="publication"><span>Publications</span><span class="nav-count">32</span></a>
+        <a href="#teaching-awards" data-open-target="teaching-awards"><span>Teaching &amp; Awards</span></a>
+        <a href="#speakers" data-open-target="speakers"><span>Talks</span><span class="nav-count">3</span></a>
+        <a href="#ser" data-open-target="ser"><span>Services</span></a>
+      </nav>
 
-            <!-- <p>
-                Address: <a href="https://www.google.com/maps/place/Faculty+of+Engineering+(J12),+University+of+Sydney+(USYD)/@-33.888212,151.194142,16z/data=!3m1!4b1!4m6!3m5!1s0x6b12b1d68b43debd:0x45cb8629ea7495e4!8m2!3d-33.888212!4d151.194142!16s%2Fg%2F1wzt2jft?entry=ttu">J12/ 1 Cleveland St, Darlington, NSW 2008, Australia</a><br>
-            </p>-->
-            <p>
-                E-mail: li-y [at] ntu.edu.sg/yanglimath [at] 163.com
-            </p>
-            <p style="line-height: 1.5em;">
-                <a href="https://scholar.google.com/citations?user=GCp_zAcAAAAJ&hl=en">[Google Scholar]</a> 
-                <a href="https://dblp.org/pid/37/4190-194.html">[DBLP]</a> 
-            </p>
-        </td>
-    </tr></table>
+      <button class="theme-toggle" type="button" data-theme-toggle>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span data-theme-label>Dark Mode</span>
+      </button>
+    </aside>
 
-    
-    <div>
-        <h2><hr><a name="home"></a>About Me</h2>
-        <p>
-          I earned my Ph.D. through a combined Master's and Doctoral program at the School of Mathematics, 
-          Hefei University of Technology (HFUT, China) in November 2024, under the supervision of 
-          Prof. Shixin Zhu <a href="https://maths.hfut.edu.cn/info/1018/1091.htm">[Zhu's Webpage]</a>. 
-          Following my graduation, I continued my research at HFUT as a Visiting Scholar for four months. 
-          Since April 2025, I have been working as a Research Fellow (postdoc) at Nanyang Technological University (NTU), Singapore, 
-          under the supervision of Prof. San Ling <a href="https://dr.ntu.edu.sg/entities/person/Ling-San">[Ling's Webpage]</a>.
-    <div>
-        
-        <h2><hr><a name="int"></a>Research Interests</h2>
-     <ul>
+    <!-- Main Column -->
+    <main class="main-content">
+      <!-- About -->
+      <section id="home">
+        <div class="section-header">
+          <h2>About Me</h2>
+        </div>
+        <p class="about-text">
+          I earned my Ph.D. through a combined Master's and Doctoral program at the School of Mathematics,
+          Hefei University of Technology (HFUT, China) in November 2024, under the supervision of
+          Prof. Shixin Zhu (<a href="https://maths.hfut.edu.cn/info/1018/1091.htm" target="_blank" rel="noopener">Webpage</a>).
+          Following my graduation, I continued my research at HFUT as a Visiting Scholar for four months.
+          Since April 2025, I have been working as a Research Fellow (postdoc) at Nanyang Technological University (NTU), Singapore,
+          under the supervision of Prof. San Ling (<a href="https://dr.ntu.edu.sg/entities/person/Ling-San" target="_blank" rel="noopener">Webpage</a>).
+        </p>
+        <div class="stats-bar" role="navigation" aria-label="Quick jumps by publication category">
+          <button class="stat-card" type="button" data-jump-target="publication" data-jump-filter="all" title="Jump to all Journal Articles">
+            <span class="stat-top"><span class="stat-value">32</span><span class="stat-arrow" aria-hidden="true">&darr;</span></span>
+            <span class="stat-label">Journal Articles</span>
+          </button>
+          <button class="stat-card" type="button" data-jump-target="publication" data-jump-filter="tit" title="Jump to IEEE Transactions on Information Theory">
+            <span class="stat-top"><span class="stat-value">13</span><span class="stat-arrow" aria-hidden="true">&darr;</span></span>
+            <span class="stat-label">IEEE TIT</span>
+          </button>
+          <button class="stat-card" type="button" data-jump-target="publication" data-jump-filter="tcomm" title="Jump to IEEE Transactions on Communications">
+            <span class="stat-top"><span class="stat-value">2</span><span class="stat-arrow" aria-hidden="true">&darr;</span></span>
+            <span class="stat-label">IEEE TCOMM</span>
+          </button>
+          <button class="stat-card" type="button" data-jump-target="publication" data-jump-filter="siam" title="Jump to SIAM Journal on Discrete Mathematics">
+            <span class="stat-top"><span class="stat-value">1</span><span class="stat-arrow" aria-hidden="true">&darr;</span></span>
+            <span class="stat-label">SIAM (SIDMA)</span>
+          </button>
+          <button class="stat-card" type="button" data-jump-target="preprints" title="Jump to Preprints">
+            <span class="stat-top"><span class="stat-value">15</span><span class="stat-arrow" aria-hidden="true">&darr;</span></span>
+            <span class="stat-label">Preprints</span>
+          </button>
+        </div>
+      </section>
 
-            <li><p> Algebraic Coding Theory</p></li>
-            
-            <li><p> Quantum Information Theory</p></li>
-            
-            <li><p> Mathematical Problems in Cryptography</p></li>
-
-            <li><p> Machine Learning in Cryptography</p></li>
-    </div>
-
-      
-<h2><hr><a name="int"></a>Teaching Assistant</h2>
-      <ul>
-
-            <li><p>  
-              Coding Theory, Hefei University of Technology, 2022-2023 S1
-            </p></li>
-            
-            <li><p> 
-              Discrete Mathematics, Nanyang Technological University, 2025-2026 S1, S2, 2026-2027 S1
-            </p></li>
-    </div>
-      
-
-   <div>
-        <h2><hr><a name="awards"></a>Awards</h2>
-        <ul>
-
-            <li><p>        
-            Excellent Graduates, Anhui Province, 2021
-             </p></li>
-            
-            <li><p>        
-            Doctoral Student Innovation Training Program, Hefei University of Technology, 2023
-             </p></li>
-            
-            <li><p>        
-            National Scholarships for Postgraduate Students, Ministry of Education of the People’s Republic of China, 2024
-             </p></li>
+      <!-- Research Interests -->
+      <section id="int">
+        <div class="section-header">
+          <h2>Research Interests</h2>
+        </div>
+        <ul class="interests-grid">
+          <li class="interest-pill">Algebraic Coding Theory</li>
+          <li class="interest-pill">Quantum Information Theory</li>
+          <li class="interest-pill">Mathematical Problems in Cryptography</li>
+          <li class="interest-pill">Machine Learning in Cryptography</li>
         </ul>
-    </div>
-        
-
-
-
-
-
-  
- <div>
-       <h2><hr><a name="preprints"></a>Preprints <span style="font-size: small; color: black;"></span></h2>
-            <!--(Authorship is in alphabetical order, except when the paper title is in italics)</a>-->
-
-         <ol reversed>
-
-            <li><p>
-            Improved Quantum Stabilizer Codes From Bivariate Polynomials and Trace Maps<br>
-            <b>Yang Li</b>, San Ling, Runqing Qiu, Zhonghua Sun<br>
-            2026, https://arxiv.org/abs/2612.33468.
-            </p></li>
-
-            <li><p>
-            Record-Breaking Binary Codes From Kloosterman Sums<br>
-            <b>Yang Li</b>, Shitao Li, Zhonghua Sun<br>
-            2026, https://arxiv.org/abs/2612.07669.<br>
-            Data can be found at <a href="https://ahu-coding.github.io/code6/">[code6]</a>
-            </p></li>
-
-            <li><p>
-            Optimal Impure $(r,\delta)$-Quantum Locally Recoverable Codes with Explicit Minimum Localities<br>
-            <b>Yang Li</b>, Shitao Li, Gaojun Luo, San Ling<br>
-            2026, https://arxiv.org/abs/2611.25859.
-            </p></li>
-
-            <li><p>
-            Optimal Ordering-Free Two-Dimensional Insdel Reed-Solomon Codes via Cross-Ratios<br>
-            Runqing Qiu, Shixin Zhu, <b>Yang Li*</b>, San Ling<br>
-            2026, https://arxiv.org/abs/2611.21275.
-            </p></li>
-
-            <li><p>
-            Plotkin-optimal pure quantum LRCs with large minimum distances from NMDS codes<br>
-            <b>Yang Li</b>, Shitao Li, Gaojun Luo, San Ling<br>
-            2026, https://arxiv.org/abs/2611.05335.
-            </p></li>
-
-            <li><p>
-            Extremal character spectra of finite projective systems<br>
-            Shitao Li, <b>Yang Li</b>, Gaojun Luo<br>
-            2026, https://arxiv.org/abs/2610.42006.
-            </p></li>
-
-            <li><p>
-            On the maximum length of cyclic MDS codes<br>
-            Gaojun Luo, Xiwang Cao, Shitao Li, <b>Yang Li</b><br>
-            2026, https://arxiv.org/abs/2610.29810.
-            </p></li>
-
-            <li><p>
-            Proofs and disproofs of some conjectures on zero-sum problems of new types<br>
-            <b>Yang Li</b>, San Ling, Zhonghua Sun, Shixin Zhu<br>
-            2026, https://arxiv.org/abs/2610.19965.
-            </p></li>
-
-            <li><p>
-            Subspace coverings and generalized covering radii of generalized Zetterberg codes<br>
-            Shitao Li, <b>Yang Li*</b>, Gaojun Luo, Zhonghua Sun<br>
-            2026, https://arxiv.org/abs/2609.25115.
-            </p></li>
-
-            <li><p>
-            On the exact quantum chromatic number of generalized Johnson graphs<br>
-            Gaojun Luo, Xiwang Cao, Shitao Li, <b>Yang Li*</b> <br>
-            2026, https://arxiv.org/abs/2609.04677. 
-            </p></li>
-           
-           <li><p>
-            Entanglement-Assisted Quantum Locally Recoverable Codes: Characterizations, Bounds, and Constructions<br>
-            <b>Yang Li</b>, San Ling, Zhenliang Lu, Gaojun Luo, Shixin Zhu<br>
-            2026, https://doi.org/10.48550/arXiv.2607.27091.
-            </p></li>
-           
-
-           <li><p>
-            Generalized Extended Codes with Applications in Entanglement-Assisted Qubit and Qutrit Codes<br>
-            <b>Yang Li</b>, Martianus Frederic Ezerman, Shitao Li, San Ling, Zhonghua Sun<br>
-            2026, https://doi.org/10.48550/arXiv.2607.02170.
-            </p></li>
-
-           
-            <li><p>
-            A framework for constructing non-GRS MDS-NMDS codes from deep holes and its application<br>
-            <b>Yang Li</b>, Zhenliang Lu, San Ling, Kwok-Yan Lam<br>
-            2026, https://doi.org/10.48550/arXiv.2605.12133.
-            </p></li>
-             
-            <li><p>
-            New record-breaking binary linear codes constructed from group codes<br>
-            Cong Yu, Shixin Zhu, Hao Chen, <b>Yang Li</b>, Xiuyu Zhang<br>
-            2024, https://doi.org/10.48550/arXiv.2412.15551. 
-            </p></li>
-
-
-             
-            <li><p>
-            A further study on the mass formula for linear codes with prescribed hull dimension<br>
-            Shitao Li, Minjia Shi, <b>Yang Li</b>, San Ling<br>
-            2024, https://doi.org/10.48550/arXiv.2410.13578. 
-            </p></li>            
-             
-             
-
-
-         </ol>
-    </div> 
-
-
-  
-    <div>
-       <h2><hr><a name="publication"></a>Publications <span style="font-size: small; color: black;">
-    </span>
-  </h2>
-
-        <ol id="pubList" reversed>
-
-            <li><p>
-            Propagation Rules for Linear Insdel Codes and Optimal Insdel Codes<br>
-            Runqing Qiu, Shixin Zhu, <b>Yang Li</b>, Zhonghua Sun, Hao Chen<br>
-            to appear in <b>IEEE Transactions on Information Theory</b>, 2026. DOI: 10.1109/TIT.2026.3764382.
-            </p></li>
-
-            <li><p>
-            Properties and decoding of twisted GRS codes and their extensions<br>
-            <b>Yang Li</b>, Martianus Frederic Ezerman, Huimin Lao, San Ling<br>
-            to appear in Designs, Codes and Cryptography, 2026. DOI: 10.1007/s10623-026-02005-7.
-            </p></li>
-
-            <li><p>
-            On the Uniqueness of an Infinite Family of Binary Even Codes<br>
-            Shitao Li, <b>Yang Li</b>, San Ling, Minjia Shi<br>
-            to appear in <b>SIAM Journal on Discrete Mathematics</b>.
-            </p></li>
-
-            <li><p>
-            Several families of non-GRS MDS and NMDS codes with large Hermitian hulls<br>
-            <b>Yang Li</b>, Shitao Li, San Ling, Zhenliang Lu, Gaojun Luo<br>
-            to appear in <b>IEEE Transactions on Information Theory</b>, 2026. DOI: 10.1109/TIT.2026.3751801.
-            </p></li>
-
-            <li><p>
-            Improved bounds and optimal constructions of pure quantum locally recoverable codes<br>
-            <b>Yang Li</b>, Shitao Li, Gaojun Luo, San Ling<br>
-            to appear in <b>IEEE Transactions on Information Theory</b>, 2026. DOI: 10.1109/TIT.2026.3734348.
-            </p></li>
-
-            <li><p>
-            Unique decoding of extended subcodes of GRS codes using error-correcting pairs<br>
-            <b>Yang Li</b>, Zhenliang Lu, San Ling, Shixin Zhu, Kwok-Yan Lam<br>
-            <b>IEEE Transactions on Communications</b>, 2026, 74: 14168-14181.
-            </p></li>
-
-            <li><p>
-            On the $c$-differential and $c$-boomerang properties of several families of permutation polynomials<br>
-               Qisheng Shan,  Shixin Zhu,  <b>Yang Li</b>, Zhonghua Sun<br>
-            Discrete Mathematics, 2026, 349(12): 115328.
-            </p></li>
-          
-
-             <li><p>
-            Bounds on maximum Hermitian hull dimension of MDS codes and MDS codes with explicit Hermitian hulls<br>
-               Huimin Lao, Hao Chen, Yeow Meng Chee, San Ling, <b>Yang Li</b><br>
-            <b>IEEE Transactions on Information Theory</b>, 2026, 72(8): 5759-5775.  
-            </p></li>
-
-            <li><p>
-            On optimal quantum LRCs from the Hermitian construction and $t$-designs<br>
-            <b>Yang Li</b>, Shitao Li, Huimin Lao, Gaojun Luo, San Ling<br>
-             <b>IEEE Transactions on Information Theory</b>, 2026, 72(8): 5556-5571.  
-            </p></li>
-
-          
-          <li><p>
-            Constructions of combinatorial neural codes with asymmetric discrepancy<br>
-            Zhonghua Sun, Xinxin Song, <b>Yang Li*</b> <br>
-            <b>IEEE Transactions on Information Theory</b>, 2026, 72(5): 2949-2962. 
-            </p></li>
-
-          <li><p>
-            On the insdel error-correcting capacities of binary Reed-Muller codes and Simplex codes<br>
-            Runqing Qiu, Shixin Zhu, <b>Yang Li</b>, Zhonghua Sun <br>
-            <b>IEEE Transactions on Information Theory</b>, 2026, 72(4): 2099-2111. 
-            </p></li>
-          
-            <li><p>
-            Four classes of wide minimal $q$-ary linear codes from a general method<br>
-            Dengcheng Xie, Shixin Zhu, <b>Yang Li*</b> <br>
-            Computational and Applied Mathematics, 2026, 45: 214. 
-            </p></li>
-
-          
-            <li><p>
-            A family of linear codes that are either non-GRS MDS codes or NMDS codes<br>
-            <b>Yang Li</b>, Zhonghua Sun, Shixin Zhu<br>
-            <b>IEEE Transactions on Communications</b>, 2025, 73(12): 13073-13086. 
-            </p></li>
-
-          
-            <li><p>
-            Classical codes and quantum codes involving the $\sigma$ inner product</i><br>
-            Meng Cao, <b>Yang Li*</b>, Shixin Zhu<br>
-            <b>IEEE Transactions on Information Theory</b>, 2025, 71(10): 7649-7669. 
-            </p></li>   
-            
-
-            <li><p>
-            Optimal, almost optimal few-weight linear codes and related quantum codes</i><br>
-            Conghui Xie, Hao Chen, Haiyan Zhou, <b>Yang Li</b>, Huimin Lao<br>
-            <b>IEEE Transactions on Information Theory</b>, 2025, 71(6): 4250-4259. 
-            </p></li>    
-
-            
-            <li><p>
-            The dimensions of Galois hulls of linear codes derived from an improved propagation rule and related applications</i><br>
-            Dengcheng Xie, <b>Yang Li</b>, Shixin Zhu, Yuanting Zhang<br>
-            Journal of Applied Mathematics and Computing, 2025, 71: 3699–3728.
-            </p></li>            
-            
-            
-            
-            <li><p>
-            Covering radii and deep holes of two classes of extended twisted GRS codes and their applications</i><br>
-            <b>Yang Li</b>, Shixin Zhu, Zhonghua Sun<br>
-            <b>IEEE Transactions on Information Theory</b>, 2025, 71(5): 3516-3530.
-            </p></li>            
-            
-            
-            <li><p>
-            New ternary self-orthogonal codes and related LCD codes from weakly regular plateaued functions</i><br>
-            Dengcheng Xie, Shixin Zhu, <b>Yang Li</b><br>
-            Advances in Mathematics of Communications, 2025, 19(2): 406-415. 
-            </p></li>            
-            
-                      
-         
-            <li><p>
-            Asymptotically good four Toeplitz codes and derived new formally self-dual LCD codes</i><br>
-            Juan Wang, Shitao Li, <b>Yang Li</b>, Yan Liu<br>
-            Journal of Applied Mathematics and Computing, 2025, 71: 2505–2525.
-            </p></li>
-
-
-            <li><p>
-            On general self-orthogonal matrix-product codes associated with Toeplitz matrices</i><br>
-            <b>Yang Li</b>, Shixin Zhu, Edgar Martinez-Moro<br>
-            Cryptography and Communications, 2025, 17: 397–420.
-            </p></li>
-
-
-            <li><p>
-            Four new families of NMDS codes with dimension 4 and their applications</i><br>
-            Yun Ding, <b>Yang Li</b>, Shixin Zhu<br>
-            Finite Fields and Their Applications, 2024, 96: 102495. 
-            </p></li> 
-
-
-            
-            <li><p>
-            New and improved formally self-dual codes with small hulls from polynomial four Toeplitz codes<br>
-            <b>Yang Li</b>, Shitao Li, Shixin Zhu<br>
-            Designs, Codes and Cryptography, 2024, 92: 3723-3751. 
-                
-            </p></li>
-
-             <li><p>
-            On $\ell$-MDS codes and a conjecture on infinite families of $1$-MDS codes<br>
-            <b>Yang Li</b>, Shixin Zhu, Edgar Martinez-Moro<br>
-            <b>IEEE Transactions on Information Theory</b>, 2024, 70(10): 6899-6911.
-                 
-            </p></li>
-            
-            <li><p>
-            Symplectic self-orthogonal and linear complementary dual codes from the Plotkin sum construction<br>
-            Shixin Zhu, <b>Yang Li*</b>, Shitao Li<br>
-            Finite Fields and Their Applications, 2024, 96: 102425.  
-            </p></li>          
-
-            <li><p>
-            On symplectic hulls of linear codes and related applications<br>
-            <b>Yang Li</b>, Shixin Zhu<br>
-            Journal of Applied Mathematics and Computing, 2024, 70: 2603–2622. 
-            </p></li>
-
-            
-            <li><p>
-            Several families of MDS QECCs and MDS EAQECCs from Hermitian self-orthogonal GRS codes<br>
-            <b>Yang Li</b>, Shixin Zhu, Yanhui Zhang<br>
-            Quantum Information Processing, 2024, 23(3): 111. 
-            </p></li>
-
-            
-               
-            <li><p>
-            Linear codes of larger lengths with Galois hulls of arbitrary dimensions and related entanglement-assisted quantum error-correcting codes<br>
-            <b>Yang Li</b>, Shixin Zhu<br>
-            Discrete Mathematics, 2024, 347(2): 113760.  
-            </p></li>
-               
-
-            
-            
-            <li><p>
-            The hull of two classical propagation rules and their applications<br>
-            <b>Yang Li</b>, Shixin Zhu, Edgar Martinez-Moro<br>
-            <b>IEEE Transactions on Information Theory</b>, 2023, 69(10): 6500-6511. 
-            </p></li>
-                       
-            <li><p>
-            Several classes of Galois self-orthogonal MDS codes and related applications<br>
-            <b>Yang Li</b>, Yunfei Su, Shixin Zhu, Shitao Li, Minjia Shi<br>
-            Finite Fields and Their Applications, 2023, 91: 102267. 
-            </p></li>
-                        
-            <li><p>
-            New MDS self-dual codes over finite field $\mathbb{F}_{r^2}$<br>
-            Ruhao Wan, <b>Yang Li</b>, Shixin Zhu<br>
-            <b>IEEE Transactions on Information Theory</b>, 2023, 69(8): 5009-5016.  
-            </p></li>
-
-
-            <li><p>
-            MDS codes with Euclidean and Hermitian hulls of flexible dimensions and their applications to EAQECCs<br>
-            <b>Yang Li</b>, Ruhao Wan, Shixin Zhu<br>
-            Quantum Information Processing, 2023, 22(3): 153.   
-            </p></li>
-
-
-            <li><p>
-            On MDS codes with Galois hulls of arbitrary dimensions<br>
-            <b>Yang Li</b>, Shixin Zhu, Ping Li<br>
-            Cryptography and Communications, 2023, 15(3): 565-587. 
-            </p></li>
-            
-        </ol>
-    </div>
-
-
-
-
-        
-    <div>
-        <h2><hr><a name="Speakers"></a>Speakers</h2>
-        <ol>
-      
-            <li><p>
-                Colloquium on Number Theory and its Applications-2025<br>
-                <b>Hebei Normal University</b><br>
-                Xinxiang, 28/02/2025-03/03/2025<br>
-            </p></li>
-
-            <li><p>
-                Series of talks in <b>NUAA</b>, <b>HFUT</b>, and <b>HFU</b><br>
-                Nanjing-Hefei, 01/11/2025-18/11/2025<br>
-            </p></li>
-
-            <li><p>
-                Series of talks in <b>HKUST</b> and <b>HIMIS</b><br> 
-                Hong Kong-Shenzhen, 04/05/2025-09/05/2025<br>
-            </p></li>
-        </ol>    
-    </div>
-    
-    
-
-  
-
-        <div>
-        <h2><hr><a name="ser"></a>Services</h2>
-        <ul>
-            
-            <li><p>
-                <b>Journals Reviewer for:</b><br>
-                MATHEMATICAL REVIEWS <br>
-                IEEE Journal on Selected Areas in Communications<br>
-                IEEE Transactions on Information Theory <br>
-                IEEE Transactions on Communications <br> 
-                Designs, Codes and Cryptography <br>
-                Cryptography and Communications <br>
-                Quantum Information Processing<br>
-                Journal of Applied Mathematics and Computing <br>
-                Computational and Applied Mathematics <br>
-                Future generation computer systems <br>
-                Chinese Journal of Electronics <br>
-                Applicable Algebra in Engineering, Communication and Computing<br>
-                AIMS Mathematics 
-            </p></li> 
-
-            <li><p>
-            <b>Conferences Reviewer for:</b><br>
-               IWACCE 2024</p></li>
-        </ul>
-    </div>
-
-        
-</td>
-</tr>
-</table>
+        <div class="software-callout">
+          <strong>Open-Source Software:</strong>
+          <a href="https://github.com/yanglimath/pylinearcode" target="_blank" rel="noopener">PyLinearCode</a> — a pure-Python finite-field linear-code toolkit with a Magma-inspired API, along with companion code and datasets linked directly under the papers below.
+        </div>
+      </section>
+
+      <!-- Collapsible Major Sections (collapsed by default) -->
+      <div class="sections-stack">
+        <div class="sections-toolbar">
+          <span class="sections-hint">Click any section below (or the numbers above) to expand.</span>
+          <button id="toggleAllSections" class="toggle-all-btn" type="button">Expand all</button>
+        </div>
+
+        <!-- Preprints -->
+        <details id="preprints" class="collapsible-section">
+          <summary class="section-summary">
+            <div class="summary-left">
+              <h2 class="summary-title">Preprints</h2>
+              <span class="summary-count">15</span>
+            </div>
+            <div class="summary-right">
+              <span class="summary-cue summary-cue-closed">Click to expand</span>
+              <span class="summary-cue summary-cue-open">Collapse</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </summary>
+          <div class="section-body">
+            <p class="section-body-note">* denotes corresponding author &middot; <span class="alpha-tag" title="Authors listed in alphabetical order by surname">&alpha;</span> denotes alphabetical author order</p>
+            <ol class="paper-list">
+            <li class="paper-item">
+              <span class="paper-num">P15</span>
+              <div class="paper-body">
+                <h3 class="paper-title">Improved Quantum Stabilizer Codes From Bivariate Polynomials and Trace Maps</h3>
+                <p class="paper-authors"><span class="me">Yang Li</span>, San Ling, Runqing Qiu, Zhonghua Sun <span class="alpha-tag" title="Authors listed in alphabetical order by surname">&alpha;</span></p>
+                <p class="paper-meta">Preprint, 2026</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2612.33468" target="_blank" rel="noopener">arXiv:2612.33468</a><a class="pill pill-code" href="https://github.com/yanglimath/improved-quantum-stabilizer-codes" target="_blank" rel="noopener">Code / Data</a></div>
+              </div>
+            </li>
+            <li class="paper-item">
+              <span class="paper-num">P14</span>
+              <div class="paper-body">
+                <h3 class="paper-title">Record-Breaking Binary Codes From Kloosterman Sums</h3>
+                <p class="paper-authors"><span class="me">Yang Li</span>, Shitao Li, Zhonghua Sun</p>
+                <p class="paper-meta">Preprint, 2026</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2612.07669" target="_blank" rel="noopener">arXiv:2612.07669</a><a class="pill pill-code" href="https://ahu-coding.github.io/code6/" target="_blank" rel="noopener">Code / Data</a></div>
+              </div>
+            </li>
+            <li class="paper-item">
+              <span class="paper-num">P13</span>
+              <div class="paper-body">
+                <h3 class="paper-title">Optimal Impure $(r,\delta)$-Quantum Locally Recoverable Codes with Explicit Minimum Localities</h3>
+                <p class="paper-authors"><span class="me">Yang Li</span>, Shitao Li, Gaojun Luo, San Ling</p>
+                <p class="paper-meta">Preprint, 2026</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2611.25859" target="_blank" rel="noopener">arXiv:2611.25859</a></div>
+              </div>
+            </li>
+            <li class="paper-item">
+              <span class="paper-num">P12</span>
+              <div class="paper-body">
+                <h3 class="paper-title">Optimal Ordering-Free Two-Dimensional Insdel Reed-Solomon Codes via Cross-Ratios</h3>
+                <p class="paper-authors">Runqing Qiu, Shixin Zhu, <span class="me">Yang Li*</span>, San Ling</p>
+                <p class="paper-meta">Preprint, 2026</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2611.21275" target="_blank" rel="noopener">arXiv:2611.21275</a></div>
+              </div>
+            </li>
+            <li class="paper-item">
+              <span class="paper-num">P11</span>
+              <div class="paper-body">
+                <h3 class="paper-title">Plotkin-optimal pure quantum LRCs with large minimum distances from NMDS codes</h3>
+                <p class="paper-authors"><span class="me">Yang Li</span>, Shitao Li, Gaojun Luo, San Ling</p>
+                <p class="paper-meta">Preprint, 2026</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2611.05335" target="_blank" rel="noopener">arXiv:2611.05335</a></div>
+              </div>
+            </li>
+            <li class="paper-item">
+              <span class="paper-num">P10</span>
+              <div class="paper-body">
+                <h3 class="paper-title">Extremal character spectra of finite projective systems</h3>
+                <p class="paper-authors">Shitao Li, <span class="me">Yang Li</span>, Gaojun Luo <span class="alpha-tag" title="Authors listed in alphabetical order by surname">&alpha;</span></p>
+                <p class="paper-meta">Preprint, 2026</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2610.42006" target="_blank" rel="noopener">arXiv:2610.42006</a></div>
+              </div>
+            </li>
+            <li class="paper-item">
+              <span class="paper-num">P9</span>
+              <div class="paper-body">
+                <h3 class="paper-title">On the maximum length of cyclic MDS codes</h3>
+                <p class="paper-authors">Gaojun Luo, Xiwang Cao, Shitao Li, <span class="me">Yang Li</span></p>
+                <p class="paper-meta">Preprint, 2026</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2610.29810" target="_blank" rel="noopener">arXiv:2610.29810</a></div>
+              </div>
+            </li>
+            <li class="paper-item">
+              <span class="paper-num">P8</span>
+              <div class="paper-body">
+                <h3 class="paper-title">Proofs and disproofs of some conjectures on zero-sum problems of new types</h3>
+                <p class="paper-authors"><span class="me">Yang Li</span>, San Ling, Zhonghua Sun, Shixin Zhu <span class="alpha-tag" title="Authors listed in alphabetical order by surname">&alpha;</span></p>
+                <p class="paper-meta">Preprint, 2026</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2610.19965" target="_blank" rel="noopener">arXiv:2610.19965</a></div>
+              </div>
+            </li>
+            <li class="paper-item">
+              <span class="paper-num">P7</span>
+              <div class="paper-body">
+                <h3 class="paper-title">Subspace coverings and generalized covering radii of generalized Zetterberg codes</h3>
+                <p class="paper-authors">Shitao Li, <span class="me">Yang Li*</span>, Gaojun Luo, Zhonghua Sun <span class="alpha-tag" title="Authors listed in alphabetical order by surname">&alpha;</span></p>
+                <p class="paper-meta">Preprint, 2026</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2609.25115" target="_blank" rel="noopener">arXiv:2609.25115</a></div>
+              </div>
+            </li>
+            <li class="paper-item">
+              <span class="paper-num">P6</span>
+              <div class="paper-body">
+                <h3 class="paper-title">On the exact quantum chromatic number of generalized Johnson graphs</h3>
+                <p class="paper-authors">Gaojun Luo, Xiwang Cao, Shitao Li, <span class="me">Yang Li*</span></p>
+                <p class="paper-meta">Preprint, 2026</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2609.04677" target="_blank" rel="noopener">arXiv:2609.04677</a></div>
+              </div>
+            </li>
+            <li class="paper-item">
+              <span class="paper-num">P5</span>
+              <div class="paper-body">
+                <h3 class="paper-title">Entanglement-Assisted Quantum Locally Recoverable Codes: Characterizations, Bounds, and Constructions</h3>
+                <p class="paper-authors"><span class="me">Yang Li</span>, San Ling, Zhenliang Lu, Gaojun Luo, Shixin Zhu <span class="alpha-tag" title="Authors listed in alphabetical order by surname">&alpha;</span></p>
+                <p class="paper-meta">Preprint, 2026</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2607.27091" target="_blank" rel="noopener">arXiv:2607.27091</a></div>
+              </div>
+            </li>
+            <li class="paper-item">
+              <span class="paper-num">P4</span>
+              <div class="paper-body">
+                <h3 class="paper-title">Generalized Extended Codes with Applications in Entanglement-Assisted Qubit and Qutrit Codes</h3>
+                <p class="paper-authors"><span class="me">Yang Li</span>, Martianus Frederic Ezerman, Shitao Li, San Ling, Zhonghua Sun</p>
+                <p class="paper-meta">Preprint, 2026</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2607.02170" target="_blank" rel="noopener">arXiv:2607.02170</a><a class="pill pill-code" href="https://github.com/yanglimath/SI-EAQECCs-from-GECs" target="_blank" rel="noopener">Code / Data</a></div>
+              </div>
+            </li>
+            <li class="paper-item">
+              <span class="paper-num">P3</span>
+              <div class="paper-body">
+                <h3 class="paper-title">A framework for constructing non-GRS MDS-NMDS codes from deep holes and its application</h3>
+                <p class="paper-authors"><span class="me">Yang Li</span>, Zhenliang Lu, San Ling, Kwok-Yan Lam</p>
+                <p class="paper-meta">Preprint, 2026</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2605.12133" target="_blank" rel="noopener">arXiv:2605.12133</a></div>
+              </div>
+            </li>
+            <li class="paper-item">
+              <span class="paper-num">P2</span>
+              <div class="paper-body">
+                <h3 class="paper-title">New record-breaking binary linear codes constructed from group codes</h3>
+                <p class="paper-authors">Cong Yu, Shixin Zhu, Hao Chen, <span class="me">Yang Li</span>, Xiuyu Zhang</p>
+                <p class="paper-meta">Preprint, 2024</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2412.15551" target="_blank" rel="noopener">arXiv:2412.15551</a></div>
+              </div>
+            </li>
+            <li class="paper-item">
+              <span class="paper-num">P1</span>
+              <div class="paper-body">
+                <h3 class="paper-title">A further study on the mass formula for linear codes with prescribed hull dimension</h3>
+                <p class="paper-authors">Shitao Li, Minjia Shi, <span class="me">Yang Li</span>, San Ling</p>
+                <p class="paper-meta">Preprint, 2024</p>
+                <div class="paper-links"><a class="pill pill-arxiv" href="https://arxiv.org/abs/2410.13578" target="_blank" rel="noopener">arXiv:2410.13578</a></div>
+              </div>
+            </li>
+            </ol>
+          </div>
+        </details>
+
+        <!-- Publications -->
+        <details id="publication" class="collapsible-section">
+          <summary class="section-summary">
+            <div class="summary-left">
+              <h2 class="summary-title">Publications</h2>
+              <span class="summary-count">32</span>
+            </div>
+            <div class="summary-right">
+              <span class="summary-cue summary-cue-closed">Click to expand</span>
+              <span class="summary-cue summary-cue-open">Collapse</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </summary>
+          <div class="section-body">
+            <p class="section-body-note">* denotes corresponding author &middot; <span class="alpha-tag" title="Authors listed in alphabetical order by surname">&alpha;</span> denotes alphabetical author order</p>
+            <div class="pub-controls" role="region" aria-label="Filter publications">
+              <div class="filter-pills">
+                <button class="filter-btn active" type="button" data-filter="all">All (32)</button>
+                <button class="filter-btn" type="button" data-filter="tit">IEEE TIT (13)</button>
+                <button class="filter-btn" type="button" data-filter="tcomm">IEEE TCOMM (2)</button>
+                <button class="filter-btn" type="button" data-filter="siam">SIAM (1)</button>
+                <button class="filter-btn" type="button" data-filter="other">Other Journals (16)</button>
+              </div>
+              <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="pubSearch" class="search-input" type="search" placeholder="Search title, author, venue..." aria-label="Search publications" />
+                <button id="pubSearchClear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+              </div>
+            </div>
+
+            <div id="filterStatus" class="filter-status">
+              <span id="filterStatusText"></span>
+              <button id="filterReset" class="filter-reset-link" type="button">Reset</button>
+            </div>
+
+          <div class="year-group" data-year-group="2026">
+            <h3 class="year-heading">2026</h3>
+            <ol class="paper-list">
+              <li class="paper-item pub-entry" data-cat="tit" data-year="2026" data-search="propagation rules for linear insdel codes and optimal insdel codes runqing qiu, shixin zhu, yang li, zhonghua sun, hao chen ieee transactions on information theory, early access, 2026 early access 2026 10.1109/tit.2026.3764382">
+                <span class="paper-num">[32]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Propagation Rules for Linear Insdel Codes and Optimal Insdel Codes</h3>
+                  <p class="paper-authors">Runqing Qiu, Shixin Zhu, <span class="me">Yang Li</span>, Zhonghua Sun, Hao Chen</p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Information Theory</span>, Early Access, 2026</p>
+                  <div class="paper-links"><span class="pill pill-status">Early Access</span><a class="pill pill-doi" href="https://doi.org/10.1109/TIT.2026.3764382" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2026" data-search="properties and decoding of twisted grs codes and their extensions yang li, martianus frederic ezerman, huimin lao, san ling designs, codes and cryptography, early access, 2026 early access 2026 10.1007/s10623-026-02005-7">
+                <span class="paper-num">[31]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Properties and decoding of twisted GRS codes and their extensions</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Martianus Frederic Ezerman, Huimin Lao, San Ling</p>
+                  <p class="paper-meta"><span class="venue-regular">Designs, Codes and Cryptography</span>, Early Access, 2026</p>
+                  <div class="paper-links"><span class="pill pill-status">Early Access</span><a class="pill pill-doi" href="https://doi.org/10.1007/s10623-026-02005-7" target="_blank" rel="noopener">DOI</a><a class="pill pill-code" href="https://github.com/yanglimath/etgrs-ecp-decoding" target="_blank" rel="noopener">Code</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="siam" data-year="2026" data-search="on the uniqueness of an infinite family of binary even codes shitao li, yang li, san ling, minjia shi siam journal on discrete mathematics, to appear to appear 2026 ">
+                <span class="paper-num">[30]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">On the Uniqueness of an Infinite Family of Binary Even Codes</h3>
+                  <p class="paper-authors">Shitao Li, <span class="me">Yang Li</span>, San Ling, Minjia Shi <span class="alpha-tag" title="Authors listed in alphabetical order by surname">&alpha;</span></p>
+                  <p class="paper-meta"><span class="venue-flagship">SIAM Journal on Discrete Mathematics</span>, To Appear</p>
+                  <div class="paper-links"><span class="pill pill-status">To Appear</span></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="tit" data-year="2026" data-search="several families of non-grs mds and nmds codes with large hermitian hulls yang li, shitao li, san ling, zhenliang lu, gaojun luo ieee transactions on information theory, early access, 2026 early access 2026 10.1109/tit.2026.3751801">
+                <span class="paper-num">[29]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Several families of non-GRS MDS and NMDS codes with large Hermitian hulls</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Shitao Li, San Ling, Zhenliang Lu, Gaojun Luo <span class="alpha-tag" title="Authors listed in alphabetical order by surname">&alpha;</span></p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Information Theory</span>, Early Access, 2026</p>
+                  <div class="paper-links"><span class="pill pill-status">Early Access</span><a class="pill pill-doi" href="https://doi.org/10.1109/TIT.2026.3751801" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="tit" data-year="2026" data-search="improved bounds and optimal constructions of pure quantum locally recoverable codes yang li, shitao li, gaojun luo, san ling ieee transactions on information theory, early access, 2026 early access 2026 10.1109/tit.2026.3734348">
+                <span class="paper-num">[28]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Improved bounds and optimal constructions of pure quantum locally recoverable codes</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Shitao Li, Gaojun Luo, San Ling</p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Information Theory</span>, Early Access, 2026</p>
+                  <div class="paper-links"><span class="pill pill-status">Early Access</span><a class="pill pill-doi" href="https://doi.org/10.1109/TIT.2026.3734348" target="_blank" rel="noopener">DOI</a><a class="pill pill-code" href="https://github.com/yanglimath/pure-qLRC-finite-bounds" target="_blank" rel="noopener">Code</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="tcomm" data-year="2026" data-search="unique decoding of extended subcodes of grs codes using error-correcting pairs yang li, zhenliang lu, san ling, shixin zhu, kwok-yan lam ieee transactions on communications, 2026, 74: 14168-14181  2026 10.1109/tcomm.2026.3731680">
+                <span class="paper-num">[27]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Unique decoding of extended subcodes of GRS codes using error-correcting pairs</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Zhenliang Lu, San Ling, Shixin Zhu, Kwok-Yan Lam</p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Communications</span>, 2026, 74: 14168-14181</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1109/tcomm.2026.3731680" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2026" data-search="on the $c$-differential and $c$-boomerang properties of several families of permutation polynomials qisheng shan, shixin zhu, yang li, zhonghua sun discrete mathematics, 2026, 349(12): 115328  2026 10.1016/j.disc.2026.115328">
+                <span class="paper-num">[26]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">On the $c$-differential and $c$-boomerang properties of several families of permutation polynomials</h3>
+                  <p class="paper-authors">Qisheng Shan, Shixin Zhu, <span class="me">Yang Li</span>, Zhonghua Sun</p>
+                  <p class="paper-meta"><span class="venue-regular">Discrete Mathematics</span>, 2026, 349(12): 115328</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1016/j.disc.2026.115328" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="tit" data-year="2026" data-search="bounds on maximum hermitian hull dimension of mds codes and mds codes with explicit hermitian hulls huimin lao, hao chen, yeow meng chee, san ling, yang li ieee transactions on information theory, 2026, 72(8): 5759-5775  2026 10.1109/tit.2026.3698563">
+                <span class="paper-num">[25]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Bounds on maximum Hermitian hull dimension of MDS codes and MDS codes with explicit Hermitian hulls</h3>
+                  <p class="paper-authors">Huimin Lao, Hao Chen, Yeow Meng Chee, San Ling, <span class="me">Yang Li</span></p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Information Theory</span>, 2026, 72(8): 5759-5775</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1109/tit.2026.3698563" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="tit" data-year="2026" data-search="on optimal quantum lrcs from the hermitian construction and $t$-designs yang li, shitao li, huimin lao, gaojun luo, san ling ieee transactions on information theory, 2026, 72(8): 5556-5571  2026 10.1109/tit.2026.3697209">
+                <span class="paper-num">[24]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">On optimal quantum LRCs from the Hermitian construction and $t$-designs</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Shitao Li, Huimin Lao, Gaojun Luo, San Ling</p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Information Theory</span>, 2026, 72(8): 5556-5571</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1109/tit.2026.3697209" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="tit" data-year="2026" data-search="constructions of combinatorial neural codes with asymmetric discrepancy zhonghua sun, xinxin song, yang li* ieee transactions on information theory, 2026, 72(5): 2949-2962  2026 10.1109/tit.2026.3669230">
+                <span class="paper-num">[23]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Constructions of combinatorial neural codes with asymmetric discrepancy</h3>
+                  <p class="paper-authors">Zhonghua Sun, Xinxin Song, <span class="me">Yang Li*</span></p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Information Theory</span>, 2026, 72(5): 2949-2962</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1109/tit.2026.3669230" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="tit" data-year="2026" data-search="on the insdel error-correcting capacities of binary reed-muller codes and simplex codes runqing qiu, shixin zhu, yang li, zhonghua sun ieee transactions on information theory, 2026, 72(4): 2099-2111  2026 10.1109/tit.2026.3664473">
+                <span class="paper-num">[22]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">On the insdel error-correcting capacities of binary Reed-Muller codes and Simplex codes</h3>
+                  <p class="paper-authors">Runqing Qiu, Shixin Zhu, <span class="me">Yang Li</span>, Zhonghua Sun</p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Information Theory</span>, 2026, 72(4): 2099-2111</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1109/tit.2026.3664473" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2026" data-search="four classes of wide minimal $q$-ary linear codes from a general method dengcheng xie, shixin zhu, yang li* computational and applied mathematics, 2026, 45: 214  2026 10.1007/s40314-025-03615-y">
+                <span class="paper-num">[21]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Four classes of wide minimal $q$-ary linear codes from a general method</h3>
+                  <p class="paper-authors">Dengcheng Xie, Shixin Zhu, <span class="me">Yang Li*</span></p>
+                  <p class="paper-meta"><span class="venue-regular">Computational and Applied Mathematics</span>, 2026, 45: 214</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1007/s40314-025-03615-y" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="year-group" data-year-group="2025">
+            <h3 class="year-heading">2025</h3>
+            <ol class="paper-list">
+              <li class="paper-item pub-entry" data-cat="tcomm" data-year="2025" data-search="a family of linear codes that are either non-grs mds codes or nmds codes yang li, zhonghua sun, shixin zhu ieee transactions on communications, 2025, 73(12): 13073-13086  2025 10.1109/tcomm.2025.3608328">
+                <span class="paper-num">[20]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">A family of linear codes that are either non-GRS MDS codes or NMDS codes</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Zhonghua Sun, Shixin Zhu</p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Communications</span>, 2025, 73(12): 13073-13086</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1109/tcomm.2025.3608328" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="tit" data-year="2025" data-search="classical codes and quantum codes involving the $\sigma$ inner product meng cao, yang li*, shixin zhu ieee transactions on information theory, 2025, 71(10): 7649-7669  2025 10.1109/tit.2025.3594472">
+                <span class="paper-num">[19]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Classical codes and quantum codes involving the $\sigma$ inner product</h3>
+                  <p class="paper-authors">Meng Cao, <span class="me">Yang Li*</span>, Shixin Zhu</p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Information Theory</span>, 2025, 71(10): 7649-7669</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1109/tit.2025.3594472" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="tit" data-year="2025" data-search="optimal, almost optimal few-weight linear codes and related quantum codes conghui xie, hao chen, haiyan zhou, yang li, huimin lao ieee transactions on information theory, 2025, 71(6): 4250-4259  2025 10.1109/tit.2025.3557315">
+                <span class="paper-num">[18]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Optimal, almost optimal few-weight linear codes and related quantum codes</h3>
+                  <p class="paper-authors">Conghui Xie, Hao Chen, Haiyan Zhou, <span class="me">Yang Li</span>, Huimin Lao</p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Information Theory</span>, 2025, 71(6): 4250-4259</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1109/tit.2025.3557315" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2025" data-search="the dimensions of galois hulls of linear codes derived from an improved propagation rule and related applications dengcheng xie, yang li, shixin zhu, yuanting zhang journal of applied mathematics and computing, 2025, 71: 3699–3728  2025 10.1007/s12190-025-02375-6">
+                <span class="paper-num">[17]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">The dimensions of Galois hulls of linear codes derived from an improved propagation rule and related applications</h3>
+                  <p class="paper-authors">Dengcheng Xie, <span class="me">Yang Li</span>, Shixin Zhu, Yuanting Zhang</p>
+                  <p class="paper-meta"><span class="venue-regular">Journal of Applied Mathematics and Computing</span>, 2025, 71: 3699–3728</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1007/s12190-025-02375-6" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="tit" data-year="2025" data-search="covering radii and deep holes of two classes of extended twisted grs codes and their applications yang li, shixin zhu, zhonghua sun ieee transactions on information theory, 2025, 71(5): 3516-3530  2025 10.1109/tit.2025.3541799">
+                <span class="paper-num">[16]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Covering radii and deep holes of two classes of extended twisted GRS codes and their applications</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Shixin Zhu, Zhonghua Sun</p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Information Theory</span>, 2025, 71(5): 3516-3530</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1109/tit.2025.3541799" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2025" data-search="new ternary self-orthogonal codes and related lcd codes from weakly regular plateaued functions dengcheng xie, shixin zhu, yang li advances in mathematics of communications, 2025, 19(2): 406-415  2025 10.3934/amc.2025004">
+                <span class="paper-num">[15]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">New ternary self-orthogonal codes and related LCD codes from weakly regular plateaued functions</h3>
+                  <p class="paper-authors">Dengcheng Xie, Shixin Zhu, <span class="me">Yang Li</span></p>
+                  <p class="paper-meta"><span class="venue-regular">Advances in Mathematics of Communications</span>, 2025, 19(2): 406-415</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.3934/amc.2025004" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2025" data-search="asymptotically good four toeplitz codes and derived new formally self-dual lcd codes juan wang, shitao li, yang li, yan liu journal of applied mathematics and computing, 2025, 71: 2505–2525  2025 10.1007/s12190-024-02326-7">
+                <span class="paper-num">[14]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Asymptotically good four Toeplitz codes and derived new formally self-dual LCD codes</h3>
+                  <p class="paper-authors">Juan Wang, Shitao Li, <span class="me">Yang Li</span>, Yan Liu</p>
+                  <p class="paper-meta"><span class="venue-regular">Journal of Applied Mathematics and Computing</span>, 2025, 71: 2505–2525</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1007/s12190-024-02326-7" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2025" data-search="on general self-orthogonal matrix-product codes associated with toeplitz matrices yang li, shixin zhu, edgar martinez-moro cryptography and communications, 2025, 17: 397–420  2025 10.1007/s12095-024-00763-6">
+                <span class="paper-num">[13]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">On general self-orthogonal matrix-product codes associated with Toeplitz matrices</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Shixin Zhu, Edgar Martinez-Moro</p>
+                  <p class="paper-meta"><span class="venue-regular">Cryptography and Communications</span>, 2025, 17: 397–420</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1007/s12095-024-00763-6" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="year-group" data-year-group="2024">
+            <h3 class="year-heading">2024</h3>
+            <ol class="paper-list">
+              <li class="paper-item pub-entry" data-cat="other" data-year="2024" data-search="four new families of nmds codes with dimension 4 and their applications yun ding, yang li, shixin zhu finite fields and their applications, 2024, 96: 102495  2024 10.1016/j.ffa.2024.102495">
+                <span class="paper-num">[12]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Four new families of NMDS codes with dimension 4 and their applications</h3>
+                  <p class="paper-authors">Yun Ding, <span class="me">Yang Li</span>, Shixin Zhu</p>
+                  <p class="paper-meta"><span class="venue-regular">Finite Fields and Their Applications</span>, 2024, 96: 102495</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1016/j.ffa.2024.102495" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2024" data-search="new and improved formally self-dual codes with small hulls from polynomial four toeplitz codes yang li, shitao li, shixin zhu designs, codes and cryptography, 2024, 92: 3723-3751  2024 10.1007/s10623-024-01460-4">
+                <span class="paper-num">[11]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">New and improved formally self-dual codes with small hulls from polynomial four Toeplitz codes</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Shitao Li, Shixin Zhu</p>
+                  <p class="paper-meta"><span class="venue-regular">Designs, Codes and Cryptography</span>, 2024, 92: 3723-3751</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1007/s10623-024-01460-4" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="tit" data-year="2024" data-search="on $\ell$-mds codes and a conjecture on infinite families of $1$-mds codes yang li, shixin zhu, edgar martinez-moro ieee transactions on information theory, 2024, 70(10): 6899-6911  2024 10.1109/tit.2024.3402745">
+                <span class="paper-num">[10]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">On $\ell$-MDS codes and a conjecture on infinite families of $1$-MDS codes</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Shixin Zhu, Edgar Martinez-Moro</p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Information Theory</span>, 2024, 70(10): 6899-6911</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1109/tit.2024.3402745" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2024" data-search="symplectic self-orthogonal and linear complementary dual codes from the plotkin sum construction shixin zhu, yang li*, shitao li finite fields and their applications, 2024, 96: 102425  2024 10.1016/j.ffa.2024.102425">
+                <span class="paper-num">[9]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Symplectic self-orthogonal and linear complementary dual codes from the Plotkin sum construction</h3>
+                  <p class="paper-authors">Shixin Zhu, <span class="me">Yang Li*</span>, Shitao Li</p>
+                  <p class="paper-meta"><span class="venue-regular">Finite Fields and Their Applications</span>, 2024, 96: 102425</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1016/j.ffa.2024.102425" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2024" data-search="on symplectic hulls of linear codes and related applications yang li, shixin zhu journal of applied mathematics and computing, 2024, 70: 2603–2622  2024 10.1007/s12190-024-02058-8">
+                <span class="paper-num">[8]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">On symplectic hulls of linear codes and related applications</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Shixin Zhu</p>
+                  <p class="paper-meta"><span class="venue-regular">Journal of Applied Mathematics and Computing</span>, 2024, 70: 2603–2622</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1007/s12190-024-02058-8" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2024" data-search="several families of mds qeccs and mds eaqeccs from hermitian self-orthogonal grs codes yang li, shixin zhu, yanhui zhang quantum information processing, 2024, 23(3): 111  2024 10.1007/s11128-024-04319-8">
+                <span class="paper-num">[7]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Several families of MDS QECCs and MDS EAQECCs from Hermitian self-orthogonal GRS codes</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Shixin Zhu, Yanhui Zhang</p>
+                  <p class="paper-meta"><span class="venue-regular">Quantum Information Processing</span>, 2024, 23(3): 111</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1007/s11128-024-04319-8" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2024" data-search="linear codes of larger lengths with galois hulls of arbitrary dimensions and related entanglement-assisted quantum error-correcting codes yang li, shixin zhu discrete mathematics, 2024, 347(2): 113760  2024 10.1016/j.disc.2023.113760">
+                <span class="paper-num">[6]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Linear codes of larger lengths with Galois hulls of arbitrary dimensions and related entanglement-assisted quantum error-correcting codes</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Shixin Zhu</p>
+                  <p class="paper-meta"><span class="venue-regular">Discrete Mathematics</span>, 2024, 347(2): 113760</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1016/j.disc.2023.113760" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="year-group" data-year-group="2023">
+            <h3 class="year-heading">2023</h3>
+            <ol class="paper-list">
+              <li class="paper-item pub-entry" data-cat="tit" data-year="2023" data-search="the hull of two classical propagation rules and their applications yang li, shixin zhu, edgar martinez-moro ieee transactions on information theory, 2023, 69(10): 6500-6511  2023 10.1109/tit.2023.3288092">
+                <span class="paper-num">[5]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">The hull of two classical propagation rules and their applications</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Shixin Zhu, Edgar Martinez-Moro</p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Information Theory</span>, 2023, 69(10): 6500-6511</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1109/tit.2023.3288092" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2023" data-search="several classes of galois self-orthogonal mds codes and related applications yang li, yunfei su, shixin zhu, shitao li, minjia shi finite fields and their applications, 2023, 91: 102267  2023 10.1016/j.ffa.2023.102267">
+                <span class="paper-num">[4]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">Several classes of Galois self-orthogonal MDS codes and related applications</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Yunfei Su, Shixin Zhu, Shitao Li, Minjia Shi</p>
+                  <p class="paper-meta"><span class="venue-regular">Finite Fields and Their Applications</span>, 2023, 91: 102267</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1016/j.ffa.2023.102267" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="tit" data-year="2023" data-search="new mds self-dual codes over finite field $\mathbb{f}_{r^2}$ ruhao wan, yang li, shixin zhu ieee transactions on information theory, 2023, 69(8): 5009-5016  2023 10.1109/tit.2023.3261904">
+                <span class="paper-num">[3]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">New MDS self-dual codes over finite field $\mathbb{F}_{r^2}$</h3>
+                  <p class="paper-authors">Ruhao Wan, <span class="me">Yang Li</span>, Shixin Zhu</p>
+                  <p class="paper-meta"><span class="venue-flagship">IEEE Transactions on Information Theory</span>, 2023, 69(8): 5009-5016</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1109/tit.2023.3261904" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2023" data-search="mds codes with euclidean and hermitian hulls of flexible dimensions and their applications to eaqeccs yang li, ruhao wan, shixin zhu quantum information processing, 2023, 22(3): 153  2023 10.1007/s11128-023-03900-x">
+                <span class="paper-num">[2]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">MDS codes with Euclidean and Hermitian hulls of flexible dimensions and their applications to EAQECCs</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Ruhao Wan, Shixin Zhu</p>
+                  <p class="paper-meta"><span class="venue-regular">Quantum Information Processing</span>, 2023, 22(3): 153</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1007/s11128-023-03900-x" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+              <li class="paper-item pub-entry" data-cat="other" data-year="2023" data-search="on mds codes with galois hulls of arbitrary dimensions yang li, shixin zhu, ping li cryptography and communications, 2023, 15(3): 565-587  2023 10.1007/s12095-022-00621-3">
+                <span class="paper-num">[1]</span>
+                <div class="paper-body">
+                  <h3 class="paper-title">On MDS codes with Galois hulls of arbitrary dimensions</h3>
+                  <p class="paper-authors"><span class="me">Yang Li</span>, Shixin Zhu, Ping Li</p>
+                  <p class="paper-meta"><span class="venue-regular">Cryptography and Communications</span>, 2023, 15(3): 565-587</p>
+                  <div class="paper-links"><a class="pill pill-doi" href="https://doi.org/10.1007/s12095-022-00621-3" target="_blank" rel="noopener">DOI</a></div>
+                </div>
+              </li>
+            </ol>
+          </div>
+          </div>
+        </details>
+
+        <!-- Teaching & Awards -->
+        <details id="teaching-awards" class="collapsible-section">
+          <summary class="section-summary">
+            <div class="summary-left">
+              <h2 class="summary-title">Teaching &amp; Awards</h2>
+              <span class="summary-count">5</span>
+            </div>
+            <div class="summary-right">
+              <span class="summary-cue summary-cue-closed">Click to expand</span>
+              <span class="summary-cue summary-cue-open">Collapse</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </summary>
+          <div class="section-body">
+            <div class="two-col-grid">
+              <div class="info-card" id="teaching">
+                <h3>Teaching Assistant</h3>
+                <ul class="clean-list">
+                  <li>
+                    <strong>Discrete Mathematics</strong>
+                    <span class="item-sub">Nanyang Technological University · 2025–2026 S1, S2; 2026–2027 S1</span>
+                  </li>
+                  <li>
+                    <strong>Coding Theory</strong>
+                    <span class="item-sub">Hefei University of Technology · 2022–2023 S1</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="info-card" id="awards">
+                <h3>Awards</h3>
+                <ul class="clean-list">
+                  <li>
+                    <strong>National Scholarships for Postgraduate Students</strong>
+                    <span class="item-sub">Ministry of Education of the People's Republic of China · 2024</span>
+                  </li>
+                  <li>
+                    <strong>Doctoral Student Innovation Training Program</strong>
+                    <span class="item-sub">Hefei University of Technology · 2023</span>
+                  </li>
+                  <li>
+                    <strong>Excellent Graduates</strong>
+                    <span class="item-sub">Anhui Province · 2021</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Talks / Speakers -->
+        <details id="speakers" class="collapsible-section">
+          <summary class="section-summary">
+            <div class="summary-left">
+              <h2 class="summary-title">Invited Talks &amp; Visits</h2>
+              <span class="summary-count">3</span>
+            </div>
+            <div class="summary-right">
+              <span class="summary-cue summary-cue-closed">Click to expand</span>
+              <span class="summary-cue summary-cue-open">Collapse</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </summary>
+          <div class="section-body">
+            <ol class="talks-list">
+              <li class="talk-item">
+                <div class="talk-main">
+                  Series of talks at <span class="talk-host">NUAA</span>, <span class="talk-host">HFUT</span>, and <span class="talk-host">HFU</span>
+                  <span class="item-sub">Nanjing – Hefei</span>
+                </div>
+                <span class="talk-meta">01/11/2025 – 18/11/2025</span>
+              </li>
+              <li class="talk-item">
+                <div class="talk-main">
+                  Series of talks at <span class="talk-host">HKUST</span> and <span class="talk-host">HIMIS</span>
+                  <span class="item-sub">Hong Kong – Shenzhen</span>
+                </div>
+                <span class="talk-meta">04/05/2025 – 09/05/2025</span>
+              </li>
+              <li class="talk-item">
+                <div class="talk-main">
+                  Colloquium on Number Theory and its Applications – 2025
+                  <span class="item-sub"><span class="talk-host">Hebei Normal University</span> · Xinxiang</span>
+                </div>
+                <span class="talk-meta">28/02/2025 – 03/03/2025</span>
+              </li>
+            </ol>
+          </div>
+        </details>
+
+        <!-- Services -->
+        <details id="ser" class="collapsible-section">
+          <summary class="section-summary">
+            <div class="summary-left">
+              <h2 class="summary-title">Academic Services</h2>
+              <span class="summary-count">14</span>
+            </div>
+            <div class="summary-right">
+              <span class="summary-cue summary-cue-closed">Click to expand</span>
+              <span class="summary-cue summary-cue-open">Collapse</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </summary>
+          <div class="section-body">
+            <div class="services-card">
+              <div class="service-block">
+                <h3>Journal Reviewer</h3>
+                <ul class="journal-tags">
+                  <li>Mathematical Reviews</li>
+                  <li>IEEE Journal on Selected Areas in Communications</li>
+                  <li>IEEE Transactions on Information Theory</li>
+                  <li>IEEE Transactions on Communications</li>
+                  <li>Designs, Codes and Cryptography</li>
+                  <li>Cryptography and Communications</li>
+                  <li>Quantum Information Processing</li>
+                  <li>Journal of Applied Mathematics and Computing</li>
+                  <li>Computational and Applied Mathematics</li>
+                  <li>Future Generation Computer Systems</li>
+                  <li>Chinese Journal of Electronics</li>
+                  <li>Applicable Algebra in Engineering, Communication and Computing</li>
+                  <li>AIMS Mathematics</li>
+                </ul>
+              </div>
+              <div class="service-block">
+                <h3>Conference Reviewer</h3>
+                <ul class="journal-tags">
+                  <li>IWACCE 2024</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 Yang Li · Nanyang Technological University</span>
+        <span>Last updated: December 2026</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Theme toggle
+      var toggles = document.querySelectorAll('[data-theme-toggle]');
+      var label = document.querySelector('[data-theme-label]');
+      function syncThemeLabel() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (label) label.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      }
+      syncThemeLabel();
+      toggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          if (isDark) {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'light');
+          } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+          }
+          syncThemeLabel();
+        });
+      });
+
+      // Publications filter & search
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var searchInput = document.getElementById('pubSearch');
+      var searchClear = document.getElementById('pubSearchClear');
+      var filterStatus = document.getElementById('filterStatus');
+      var filterStatusText = document.getElementById('filterStatusText');
+      var filterReset = document.getElementById('filterReset');
+      var entries = Array.prototype.slice.call(document.querySelectorAll('.pub-entry'));
+      var yearGroups = Array.prototype.slice.call(document.querySelectorAll('[data-year-group]'));
+      var currentCat = 'all';
+
+      function setPubFilter(cat, clearSearch) {
+        currentCat = cat || 'all';
+        if (clearSearch && searchInput) searchInput.value = '';
+        filterBtns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-filter') === currentCat);
+        });
+        applyFilters();
+      }
+
+      function applyFilters() {
+        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        if (searchClear) searchClear.classList.toggle('visible', q.length > 0);
+        var shown = 0;
+        entries.forEach(function (el) {
+          var catOk = currentCat === 'all' || el.getAttribute('data-cat') === currentCat;
+          var qOk = !q || (el.getAttribute('data-search') || '').indexOf(q) !== -1;
+          var visible = catOk && qOk;
+          el.classList.toggle('hidden-item', !visible);
+          if (visible) shown++;
+        });
+        yearGroups.forEach(function (grp) {
+          var hasVisible = grp.querySelector('.pub-entry:not(.hidden-item)') !== null;
+          grp.classList.toggle('hidden-item', !hasVisible);
+        });
+        var active = currentCat !== 'all' || q.length > 0;
+        if (filterStatus) filterStatus.classList.toggle('visible', active);
+        if (filterStatusText) {
+          filterStatusText.textContent = 'Showing ' + shown + ' of ' + entries.length + ' publications';
+        }
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setPubFilter(btn.getAttribute('data-filter') || 'all', false);
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (searchClear) {
+        searchClear.addEventListener('click', function () {
+          searchInput.value = '';
+          applyFilters();
+          searchInput.focus();
+        });
+      }
+      if (filterReset) {
+        filterReset.addEventListener('click', function () {
+          setPubFilter('all', true);
+        });
+      }
+
+      // Collapsible sections helpers
+      var detailsList = Array.prototype.slice.call(document.querySelectorAll('details.collapsible-section'));
+      var toggleAllBtn = document.getElementById('toggleAllSections');
+
+      function syncToggleAllBtn() {
+        if (!toggleAllBtn) return;
+        var allOpen = detailsList.length > 0 && detailsList.every(function (d) { return d.open; });
+        toggleAllBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+      }
+
+      function openAndScroll(targetId, pubFilter) {
+        var target = document.getElementById(targetId);
+        if (!target) return;
+        if (target.tagName === 'DETAILS') {
+          target.open = true;
+          syncToggleAllBtn();
+        }
+        if (targetId === 'publication' && pubFilter) {
+          setPubFilter(pubFilter, true);
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise([target]).catch(function () {});
+        }
+      }
+
+      detailsList.forEach(function (d) {
+        d.addEventListener('toggle', function () {
+          syncToggleAllBtn();
+          if (d.open && window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise([d]).catch(function () {});
+          }
+        });
+      });
+
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', function () {
+          var allOpen = detailsList.every(function (d) { return d.open; });
+          detailsList.forEach(function (d) { d.open = !allOpen; });
+          syncToggleAllBtn();
+          if (!allOpen && window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise().catch(function () {});
+          }
+        });
+      }
+
+      // Clickable stat cards -> expand + filter + smooth scroll
+      document.querySelectorAll('[data-jump-target]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-jump-target');
+          var pubFilter = btn.getAttribute('data-jump-filter');
+          openAndScroll(targetId, pubFilter);
+        });
+      });
+
+      // Sidebar & mobile nav links -> auto-expand target collapsible section
+      document.querySelectorAll('[data-open-target]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          var targetId = link.getAttribute('data-open-target');
+          if (history.replaceState) history.replaceState(null, '', '#' + targetId);
+          openAndScroll(targetId, null);
+        });
+      });
+
+      // If URL has hash on initial load (e.g. #publication), open that section automatically
+      if (window.location.hash) {
+        var hashId = window.location.hash.slice(1);
+        var hashEl = document.getElementById(hashId);
+        if (hashEl && hashEl.tagName === 'DETAILS') {
+          hashEl.open = true;
+          syncToggleAllBtn();
+        }
+      }
+
+      // Sidebar scroll-spy
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.side-nav a'));
+      var sections = navLinks.map(function (a) {
+        return document.querySelector(a.getAttribute('href'));
+      }).filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        var observer = new IntersectionObserver(function (obsEntries) {
+          obsEntries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = '#' + entry.target.id;
+              navLinks.forEach(function (a) {
+                a.classList.toggle('active', a.getAttribute('href') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-18% 0px -70% 0px' });
+        sections.forEach(function (s) { observer.observe(s); });
+      }
+    })();
+  </script>
 </body>
 </html>
